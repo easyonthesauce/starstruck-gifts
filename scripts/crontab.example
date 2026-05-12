@@ -1,0 +1,18 @@
+# Starstruck.gifts agent cron jobs
+# Install with: crontab scripts/crontab.example
+# (adjust the path if your project lives somewhere other than /opt/starstruck-gifts)
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Product agent  — midnight daily
+0 0 * * *   /opt/starstruck-gifts/scripts/run-agent.sh product         >> /var/log/starstruck-cron.log 2>&1
+
+# Ops agent      — midnight daily
+0 0 * * *   /opt/starstruck-gifts/scripts/run-agent.sh ops              >> /var/log/starstruck-cron.log 2>&1
+
+# Marketing agent — midnight daily
+0 0 * * *   /opt/starstruck-gifts/scripts/run-agent.sh marketing        >> /var/log/starstruck-cron.log 2>&1
+
+# Customer-service agent — midnight daily
+0 0 * * *   /opt/starstruck-gifts/scripts/run-agent.sh customer-service >> /var/log/starstruck-cron.log 2>&1
