@@ -2,19 +2,19 @@
   "crons": [
     {
       "path": "/api/agents/product",
-      "schedule": "0 6 * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/agents/ops",
-      "schedule": "0 * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/agents/marketing",
-      "schedule": "0 9 * * 1"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/agents/customer-service",
-      "schedule": "*/15 * * * *"
+      "schedule": "0 0 * * *"
     }
   ]
 }
