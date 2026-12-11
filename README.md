@@ -34,3 +34,16 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Personalised star maps
+
+`/star-map` lets a buyer pick a place, date and time, preview the night sky, and pay with Stripe Checkout. After payment, `/star-map/download` checks the Stripe session and serves a print-ready PNG and SVG. It needs no database.
+
+Environment variables:
+
+- `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`: Stripe keys (already used by the store)
+- `NEXT_PUBLIC_BASE_URL`: the live address, for example `https://starstruck.gifts`
+- `STAR_MAP_PRICE_CENTS`: price in Australian cents (defaults to `1900`, A$19)
+- `RESEND_API_KEY` and `STAR_MAP_FROM_EMAIL`: optional; when set, buyers are emailed their download link
+
+Place search uses Open-Meteo's free geocoding API. Star data comes from d3-celestial; see `src/lib/starmap/DATA-LICENSE.md`.
