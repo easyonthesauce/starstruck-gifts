@@ -22,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             ✦ Starstruck<span className="text-indigo-400">.gifts</span>
           </a>
           <nav className="flex gap-6 text-sm text-white/70">
+            <a href="/star-map" className="hover:text-white transition-colors">Star maps</a>
             <a href="/shop" className="hover:text-white transition-colors">Shop</a>
             <a href="/blog" className="hover:text-white transition-colors">Blog</a>
             <a href="/contact" className="hover:text-white transition-colors">Contact</a>

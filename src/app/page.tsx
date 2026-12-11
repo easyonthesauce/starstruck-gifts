@@ -28,12 +28,20 @@ export default async function HomePage() {
         <p className="relative text-white/60 text-lg max-w-md mx-auto mb-8">
           Astronomer-approved presents, constellation jewellery, mission patches, scale models and more.
         </p>
-        <Link
-          href="/shop"
-          className="relative inline-block bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-8 py-3 rounded-full transition-colors"
-        >
-          Explore the store
-        </Link>
+        <div className="relative flex flex-wrap gap-3 justify-center">
+          <Link
+            href="/star-map"
+            className="inline-block bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-8 py-3 rounded-full transition-colors"
+          >
+            Make a personalised star map
+          </Link>
+          <Link
+            href="/shop"
+            className="inline-block border border-white/20 hover:border-white/50 text-white font-semibold px-8 py-3 rounded-full transition-colors"
+          >
+            Explore the store
+          </Link>
+        </div>
       </section>
 
       {/* Featured products */}
