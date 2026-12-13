@@ -47,3 +47,31 @@ Environment variables:
 - `RESEND_API_KEY` and `STAR_MAP_FROM_EMAIL`: optional; when set, buyers are emailed their download link
 
 Place search uses Open-Meteo's free geocoding API. Star data comes from d3-celestial; see `src/lib/starmap/DATA-LICENSE.md`.
+
+### Printed and framed star maps (Prodigi)
+
+Buyers can also order an A3 printed poster (A$49) or a 30 x 40 cm framed print (A$119), with free postage in Australia.
+These options only appear on `/star-map` once Prodigi is set up, so the site keeps selling the digital download
+until then.
+
+How an order flows: Stripe Checkout collects an Australian shipping address and phone number, then the Stripe
+webhook sends the order to Prodigi's print API. Prodigi downloads a 300 dpi PNG from
+`/api/star-map/print-file?session_id=…`, which only works for paid print orders. The Stripe session id is used as
+Prodigi's idempotency key, so a retried webhook never prints twice. The Prodigi order id is saved on the Stripe
+payment's metadata as `prodigi_order_id`.
+
+Settings:
+
+| Variable | What it's for |
+| --- | --- |
+| `PRODIGI_API_KEY` | API key from the Prodigi dashboard. Leave unset to sell digital only. |
+| `PRODIGI_API_URL` | Defaults to `https://api.prodigi.com/v4.0`. Use `https://api.sandbox.prodigi.com/v4.0` with a sandbox key to test without printing. |
+| `PRODIGI_POSTER_SKU` | Prodigi SKU for the A3 poster. Copy it from the Prodigi product catalogue. |
+| `PRODIGI_FRAMED_SKU` | Prodigi SKU for a 30 x 40 cm (12 x 16 in) framed print that's made in Australia. |
+| `PRODIGI_FRAME_COLOR` | Frame colour for the framed SKU, default `black`. |
+| `PRODIGI_SHIPPING` | Prodigi shipping method: `Budget`, `Standard` (default), `Express` or `Overnight`. |
+| `STAR_MAP_POSTER_PRICE_CENTS` | Poster price in AUD cents, default `4900`. |
+| `STAR_MAP_FRAMED_PRICE_CENTS` | Framed price in AUD cents, default `11900`. |
+
+Print files are rendered on the server with `@resvg/resvg-js`, using the bundled Libre Baskerville font
+(SIL Open Font License, in `src/lib/starmap/fonts/`).

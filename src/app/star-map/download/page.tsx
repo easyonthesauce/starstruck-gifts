@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { stripe } from '@/lib/stripe'
-import { fromMetadata } from '@/lib/starmap/schema'
+import { formatFromMetadata, fromMetadata } from '@/lib/starmap/schema'
 import { renderStarMapSvg } from '@/lib/starmap/render'
 import DownloadButtons from './DownloadButtons'
 
@@ -49,6 +49,8 @@ export default async function StarMapDownloadPage({ searchParams }: Props) {
     return <Problem message="This order isn't a star map." />
   }
 
+  const format = formatFromMetadata(session.metadata as Record<string, string> | null)
+  const printed = format === 'poster' || format === 'framed'
   const svg = renderStarMapSvg(options)
   const fileBase = `star-map-${options.date}`
 
@@ -59,7 +61,13 @@ export default async function StarMapDownloadPage({ searchParams }: Props) {
       </div>
       <div className="space-y-5">
         <p className="text-indigo-400 text-sm font-medium tracking-widest uppercase">Thank you</p>
-        <h1 className="text-3xl font-bold">Your star map is ready</h1>
+        <h1 className="text-3xl font-bold">{printed ? 'Your star map is on its way' : 'Your star map is ready'}</h1>
+        {printed && (
+          <p className="text-white/80">
+            We&apos;re {format === 'framed' ? 'printing and framing' : 'printing'} it now and will post it to you, usually within a week.
+            Here are the digital files in the meantime.
+          </p>
+        )}
         <p className="text-white/60">
           Save this page or bookmark it, since the link keeps working. Your receipt has gone to{' '}
           {session.customer_details?.email ?? 'your email'}.

@@ -22,7 +22,12 @@ export type StarMapOptions = {
   lines: boolean
 }
 
-export type RenderExtras = { preview?: boolean }
+/**
+ * preview: adds a watermark.
+ * page: 'a3' (297 x 420, the default) or '3x4' (a 3:4 sheet for 30 x 40 cm frames,
+ * made by widening the page so the layout stays the same).
+ */
+export type RenderExtras = { preview?: boolean; page?: 'a3' | '3x4' }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
@@ -44,7 +49,7 @@ export function formatCoords(lat: number, lon: number): string {
   return `${Math.abs(lat).toFixed(4)}° ${ns}  ${Math.abs(lon).toFixed(4)}° ${ew}`
 }
 
-/** Renders the poster as an A3-proportioned SVG string (viewBox in millimetres). */
+/** Renders the poster as an SVG string (viewBox in millimetres), A3 by default. */
 export function renderStarMapSvg(o: StarMapOptions, extras: RenderExtras = {}): string {
   const t = THEMES[o.theme] ?? THEMES.midnight
   const W = 297
@@ -97,7 +102,8 @@ export function renderStarMapSvg(o: StarMapOptions, extras: RenderExtras = {}): 
     .map(c => `<text x="${c.x}" y="${c.y}" font-size="4.2" text-anchor="middle" fill="${t.muted}">${c.l}</text>`)
     .join('')
 
-  const font = `Georgia, 'Times New Roman', serif`
+  // Libre Baskerville is bundled for server-side print files; browsers fall back to Georgia.
+  const font = `'Libre Baskerville', Georgia, 'Times New Roman', serif`
   const title = esc(o.title.trim() || 'Under these stars')
   const subtitle = o.subtitle?.trim() ? esc(o.subtitle.trim()) : ''
   const place = esc(o.placeLabel.toUpperCase())
@@ -110,9 +116,13 @@ export function renderStarMapSvg(o: StarMapOptions, extras: RenderExtras = {}): 
         .join('')}</g>`
     : ''
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}mm" height="${H}mm" font-family="${font}">
+  // A wider page keeps every element where it is and adds equal margins left and right.
+  const pageW = extras.page === '3x4' ? (H * 3) / 4 : W
+  const padX = (pageW - W) / 2
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-padX} 0 ${pageW} ${H}" width="${pageW}mm" height="${H}mm" font-family="${font}">
 <defs><clipPath id="sky"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs>
-<rect width="${W}" height="${H}" fill="${t.page}"/>
+<rect x="${-padX}" width="${pageW}" height="${H}" fill="${t.page}"/>
 <circle cx="${cx}" cy="${cy}" r="${R}" fill="${t.disc}"/>
 <g clip-path="url(#sky)">${parts.join('')}</g>
 <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${t.ring}" stroke-width="0.8"/>
